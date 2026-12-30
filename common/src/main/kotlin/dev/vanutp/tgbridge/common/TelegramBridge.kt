@@ -614,6 +614,8 @@ abstract class TelegramBridge {
                 if (playerEntry.pendingIpToConfirm != null) {
                     playerEntry.allowedIp = playerEntry.pendingIpToConfirm
                     playerEntry.pendingIpToConfirm = null
+                    playerEntry.pendingIpMessageId = null
+                    playerEntry.pendingIpBotId = null
                 }
                 AuthManager.save()
 
@@ -632,6 +634,8 @@ abstract class TelegramBridge {
             if (playerEntry.pendingIpToConfirm != null) {
                 playerEntry.allowedIp = playerEntry.pendingIpToConfirm
                 playerEntry.pendingIpToConfirm = null
+                playerEntry.pendingIpMessageId = null
+                playerEntry.pendingIpBotId = null
             }
             AuthManager.save()
 
@@ -684,6 +688,7 @@ abstract class TelegramBridge {
                 player.allowedIp = ip
                 player.pendingIpToConfirm = null
                 player.pendingIpMessageId = null
+                player.pendingIpBotId = null
                 AuthManager.save()
 
                 bot.answerCallbackQuery(query.id, "Вход подтвержден!")
@@ -700,6 +705,7 @@ abstract class TelegramBridge {
             } else {
                 player.pendingIpToConfirm = null
                 player.pendingIpMessageId = null
+                player.pendingIpBotId = null
                 AuthManager.save()
 
                 bot.answerCallbackQuery(query.id, "Вход отклонен!")

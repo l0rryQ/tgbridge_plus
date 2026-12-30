@@ -14,6 +14,7 @@ data class AuthPlayer(
     var currentCode: String? = null,
     var pendingIpToConfirm: String? = null,
     var pendingIpMessageId: Int? = null,
+    var pendingIpBotId: Long? = null,
 )
 
 @Serializable

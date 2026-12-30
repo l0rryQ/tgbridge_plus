@@ -84,9 +84,15 @@ class EventManager(private val plugin: PaperBootstrap) : Listener {
         // 4. Check IP address
         if (player.allowedIp != ip) {
             // New IP!
-            // Check if we already sent a DM for this IP
-            if (player.pendingIpToConfirm != ip) {
+            // Send a DM if we haven't already sent one for this IP from the current bot
+            val currentBotId = bridge.bot.meId
+            val alreadySentFromCurrentBot = player.pendingIpToConfirm == ip &&
+                player.pendingIpMessageId != null &&
+                player.pendingIpBotId == currentBotId
+            if (!alreadySentFromCurrentBot) {
                 player.pendingIpToConfirm = ip
+                player.pendingIpMessageId = null
+                player.pendingIpBotId = null
                 AuthManager.save()
 
                 // Send Telegram DM with inline keyboard!
@@ -115,9 +121,15 @@ class EventManager(private val plugin: PaperBootstrap) : Listener {
                             parseMode = "HTML"
                         )
                         player.pendingIpMessageId = sentMsg.messageId
+                        player.pendingIpBotId = currentBotId
                         AuthManager.save()
                     } catch (ex: Exception) {
                         bridge.logger.error("Failed to send IP confirmation DM to ${player.tgId}", ex)
+                        // Clear the pending state so the next login attempt retries sending the DM
+                        player.pendingIpToConfirm = null
+                        player.pendingIpMessageId = null
+                        player.pendingIpBotId = null
+                        AuthManager.save()
                     }
                 }
             }

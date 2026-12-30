@@ -517,6 +517,8 @@ class TelegramBot(botApiUrl: String, botToken: String, private val logger: ILogg
     private val messageHandlers: MutableList<suspend (TgMessage) -> Unit> = mutableListOf()
     lateinit var me: TgUser
         private set
+    val meId: Long?
+        get() = if (::me.isInitialized) me.id else null
 
     fun registerMessageHandler(handler: suspend (TgMessage) -> Unit) {
         messageHandlers.add(handler)
